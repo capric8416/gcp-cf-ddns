@@ -1,0 +1,13 @@
+[Unit]
+Description=Run GCP → Cloudflare DDNS updater every 5 minutes
+After=network-online.target
+
+[Timer]
+# Run 30 s after boot, then every 5 minutes
+OnBootSec=30s
+OnUnitActiveSec=5min
+AccuracySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

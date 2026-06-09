@@ -1,0 +1,15 @@
+# Cloudflare API token — needs Zone:Read + DNS:Edit permissions
+cloudflare_token = "your-cloudflare-api-token"
+
+# Root zone in Cloudflare (the domain you own)
+zone_name = "example.com"
+
+# Subdomain to keep updated (just the prefix, not the full name)
+# "home" → will manage "home.example.com"
+subdomain = "home"
+
+# DNS TTL in seconds (optional, default: 60)
+ttl = 60
+
+# Whether to proxy traffic through Cloudflare (optional, default: false)
+proxied = false
