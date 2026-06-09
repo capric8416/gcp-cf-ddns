@@ -6,17 +6,16 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/gcp-cf-ddns
-Environment=DDNS_CONFIG=/etc/gcp-cf-ddns/config.toml
+# systemd reads the file as root and exposes it in a private credentials dir
+LoadCredential=config.toml:/etc/gcp-cf-ddns/config.toml
+ExecStart=/bin/sh -c 'DDNS_CONFIG="$CREDENTIALS_DIRECTORY/config.toml" exec /usr/local/bin/gcp-cf-ddns'
 
 # Harden the service
-User=gcp-cf-ddns
 DynamicUser=yes
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-ReadOnlyPaths=/etc/gcp-cf-ddns
 
 # Allow outbound network (GCP metadata + Cloudflare API)
 RestrictAddressFamilies=AF_INET AF_INET6
